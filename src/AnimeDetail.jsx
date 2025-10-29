@@ -1,13 +1,10 @@
-import React, { useState, useRef, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import React, { useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 
 export default function AnimeDetail() {
   const { slug } = useParams();
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("episodes");
-  const [selectedEpisode, setSelectedEpisode] = useState(null);
-
-  
-  const containerRef = useRef(null);
 
   const publicBase = process.env.PUBLIC_URL || "";
 
@@ -29,21 +26,9 @@ export default function AnimeDetail() {
 
   const safeSlug = slug || "vinland-saga";
 
-  useEffect(() => {
-    
-    if (selectedEpisode && containerRef.current) {
-      setTimeout(() => {
-        try {
-          containerRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
-        } catch (err) {
-          
-        }
-      }, 250);
-    }
-  }, [selectedEpisode]);
-
-  
-  const streamtapeEmbedUrl = "https://tapepops.com/e/xk122w8MzyTkrdy";
+  const goToEpisode = (episodeId) => {
+    navigate(`/anime/${safeSlug}/episode/${episodeId}`);
+  };
 
   return (
     <div className="flex bg-black text-white h-screen overflow-y-auto">
@@ -158,39 +143,6 @@ export default function AnimeDetail() {
 
         .episode-link { display: block; color: inherit; text-decoration: none; }
 
-        
-        .player-wrap {
-          width: 80%;
-          max-width: 960px;
-          background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.35));
-          border-radius: 14px;
-          padding: 14px;
-          box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-          backdrop-filter: blur(6px) saturate(120%);
-          border: 1px solid rgba(255,255,255,0.04);
-        }
-        .player-video {
-          border-radius: 12px;
-          overflow: hidden;
-          position: relative;
-          background: #000;
-        }
-        
-        .player-video .embed-iframe {
-          width: 100%;
-          height: 480px;
-          border: 0;
-          display: block;
-          background: #000;
-        }
-        @media (max-width: 800px) {
-          .player-video .embed-iframe { height: 260px; }
-        }
-
-        .mini-episodes { display:flex; gap:10px; overflow-x:auto; padding-top:8px }
-        .mini-ep { min-width:120px; display:flex; gap:8px; align-items:center; cursor:pointer }
-        .mini-ep img { width:48px; height:34px; object-fit:cover; border-radius:6px }
-
       `}</style>
 
       <div className="flex-1 flex flex-col bg-gradient-to-b from-gray-800 to-black">
@@ -227,7 +179,7 @@ export default function AnimeDetail() {
             <div className="flex space-x-4 mb-6">
               <button
                 className="btn-primary"
-                onClick={() => setSelectedEpisode(data.episodes[0])}
+                onClick={() => goToEpisode(data.episodes[0].id)}
               >
                 Regarder
               </button>
@@ -257,7 +209,7 @@ export default function AnimeDetail() {
                       <div
                         key={ep.id}
                         className="episode-card w-64 flex-shrink-0 snap-start"
-                        onClick={() => setSelectedEpisode(ep)}
+                        onClick={() => goToEpisode(ep.id)}
                       >
                         <div className="thumb h-40 rounded-lg">
                           <img
@@ -293,59 +245,6 @@ export default function AnimeDetail() {
 
               {activeTab === "avis" && (
                 <p className="text-gray-400">Aucun avis pour le moment — montre les avis utilisateurs ici.</p>
-              )}
-
-              {}
-              {selectedEpisode && (
-                <div ref={containerRef} className="mt-12 w-full flex flex-col items-center">
-                  <h2 className="text-xl font-bold mb-3">{selectedEpisode.title}</h2>
-
-                  <div className="player-wrap">
-  <div className="player-video">
-    <video
-      key={selectedEpisode.video} 
-      src="
-https://streamtape.com/get_video?id=xk122w8MzyTkrdy&expires=1761178480&ip=F0yUKRWSE19XKxR&token=EXgoCqLYEtoW&stream=1" 
-      className="embed-iframe"
-      controls
-      autoPlay
-      playsInline
-      style={{
-        width: "100%",
-        height: "480px",
-        borderRadius: "12px",
-        backgroundColor: "#000",
-      }}
-    >
-      Votre navigateur ne supporte pas la lecture vidéo.
-    </video>
-  </div>
-
-  <div style={{ marginTop: 12, color: "#cbd5e1", fontSize: 13 }}>
-    je vais me tirer une balle
-  </div>
-
-  <div className="mini-episodes mt-3">
-    {data.episodes.map((ep) => (
-      <div key={ep.id} className="mini-ep" onClick={() => setSelectedEpisode(ep)}>
-        <img
-          src={ep.img}
-          alt={ep.title}
-          onError={(e) => (e.currentTarget.src = `${publicBase}/images/v1.jpg`)}
-        />
-        <div className="text-sm">
-          <div className="font-semibold">{ep.title}</div>
-          <div className="text-xs text-gray-400">
-            {ep.id === selectedEpisode?.id ? "En cours" : "Regarder"}
-          </div>
-        </div>
-      </div>
-    ))}
-  </div>
-</div>
-
-
-                </div>
               )}
             </div>
           </div>

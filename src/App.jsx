@@ -1,15 +1,17 @@
 
 import React, { useEffect, useState } from "react";
-import { BrowserRouter as Router, Routes, Route, Link, NavLink, useLocation } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import VinlandSagaUI from "./VinlandSagaUI";
 import AnimeDetail from "./AnimeDetail";
 import ProfilePage from "./ProfilePage";
-import EpisodePlayer from "./EpisodePlayer"; 
+import EpisodePlayer from "./EpisodePlayer";
+import SearchPage from "./SearchPage"; 
 
 
 function ScrollWrapper({ children }) {
   const [alpha, setAlpha] = useState(0);
-  const location = useLocation(); 
+  const location = useLocation();
+  const navigate = useNavigate();
   const notifCount = 3;
 
   useEffect(() => {
@@ -123,7 +125,7 @@ function ScrollWrapper({ children }) {
                 type="button"
                 aria-label="Recherche"
                 className="flex items-center p-3 rounded-md text-white hover:text-blue-400 hover:bg-blue-500/8 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 transition"
-                onClick={() => window.dispatchEvent(new CustomEvent("open-search"))}
+                onClick={() => navigate("/recherche")}
               >
                 <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
@@ -195,8 +197,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<VinlandSagaUI />} />
           <Route path="/profil" element={<ProfilePage />} />
+          <Route path="/recherche" element={<SearchPage />} />
           <Route path="/anime/:slug" element={<AnimeDetail />} />
-          
           <Route path="/anime/:slug/episode/:ep" element={<EpisodePlayer />} />
         </Routes>
       </ScrollWrapper>
