@@ -1,11 +1,15 @@
 
 import React, { useEffect, useState } from "react";
 import { BrowserRouter as Router, Routes, Route, Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import VinlandSagaUI from "./VinlandSagaUI";
 import AnimeDetail from "./AnimeDetail";
+import AnimeLibraryDetail from "./AnimeLibraryDetail";
 import ProfilePage from "./ProfilePage";
 import EpisodePlayer from "./EpisodePlayer";
-import SearchPage from "./SearchPage"; 
+import SearchPage from "./SearchPage";
+import FavoritesPage from "./FavoritesPage"; 
 
 
 function ScrollWrapper({ children }) {
@@ -70,9 +74,8 @@ function ScrollWrapper({ children }) {
 
   const navItems = [
     { label: "Accueil", to: "/" },
-    { label: "Catégories", to: "/categories" },
-    { label: "News", to: "/news" },
-    { label: "Collections", to: "/collections" },
+    { label: "❤️", to: "/favoris" },
+    { label: "🔍", to: "/recherche" },
   ];
 
   return (
@@ -198,10 +201,24 @@ export default function App() {
           <Route path="/" element={<VinlandSagaUI />} />
           <Route path="/profil" element={<ProfilePage />} />
           <Route path="/recherche" element={<SearchPage />} />
+          <Route path="/favoris" element={<FavoritesPage />} />
           <Route path="/anime/:slug" element={<AnimeDetail />} />
           <Route path="/anime/:slug/episode/:ep" element={<EpisodePlayer />} />
+          <Route path="/anime-library/:animeSlug" element={<AnimeLibraryDetail />} />
         </Routes>
       </ScrollWrapper>
+      <ToastContainer
+        position="bottom-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="dark"
+      />
     </Router>
   );
 }

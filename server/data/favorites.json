@@ -1,0 +1,93 @@
+{
+  "users": {
+    "default": {
+      "favoriteAnimes": [
+        {
+          "animeId": 4,
+          "title": "Uma Musume",
+          "slug": "uma-musume",
+          "img": "/images/cover_placeholder.jpg",
+          "genre": "Sports",
+          "year": 2018,
+          "addedAt": "2025-11-01T20:45:27.199Z"
+        },
+        {
+          "animeId": 2,
+          "title": "TSUKIMICHI",
+          "slug": "tsukimichi",
+          "img": "/images/thumb_tsukimichi.jpg",
+          "genre": "Fantasy",
+          "year": 2021,
+          "addedAt": "2025-11-01T20:45:39.456Z"
+        },
+        {
+          "animeId": 3,
+          "title": "Kaiju No. 8",
+          "slug": "kaiju-8",
+          "img": "/images/thumb_kaiju8.jpg",
+          "genre": "Action",
+          "year": 2024,
+          "addedAt": "2025-11-01T20:45:40.861Z"
+        },
+        {
+          "animeId": 1,
+          "title": "VINLAND SAGA",
+          "slug": "vinland-saga",
+          "img": "/images/v1.jpg",
+          "genre": "Action",
+          "year": 2019,
+          "addedAt": "2025-11-02T12:55:09.114Z"
+        }
+      ],
+      "favoriteEpisodes": [
+        {
+          "episodeId": 1,
+          "animeId": 1,
+          "animeTitle": "VINLAND SAGA",
+          "episodeNumber": 1,
+          "episodeTitle": "Épisode 1",
+          "img": "/images/v1.jpg",
+          "addedAt": "2025-11-02T12:58:09.785Z"
+        },
+        {
+          "episodeId": 2,
+          "animeId": 1,
+          "animeTitle": "VINLAND SAGA",
+          "episodeNumber": 2,
+          "episodeTitle": "Épisode 2",
+          "img": "/images/v1.jpg",
+          "addedAt": "2025-11-02T12:58:12.276Z"
+        },
+        {
+          "episodeId": 3,
+          "animeId": 1,
+          "animeTitle": "VINLAND SAGA",
+          "episodeNumber": 3,
+          "episodeTitle": "Épisode 3",
+          "img": "/images/v1.jpg",
+          "addedAt": "2025-11-02T12:58:14.234Z"
+        },
+        {
+          "episodeId": 4,
+          "animeId": 1,
+          "animeTitle": "VINLAND SAGA",
+          "episodeNumber": 4,
+          "episodeTitle": "Épisode 4",
+          "img": "/images/v1.jpg",
+          "addedAt": "2025-11-02T12:58:18.477Z"
+        }
+      ],
+      "watchLater": [
+        {
+          "animeId": 1,
+          "title": "VINLAND SAGA",
+          "slug": "vinland-saga",
+          "img": "/images/v1.jpg",
+          "genre": "Action",
+          "year": 2019,
+          "addedAt": "2025-11-02T12:55:15.069Z"
+        }
+      ]
+    }
+  }
+}

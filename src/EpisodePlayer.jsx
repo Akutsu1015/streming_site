@@ -1,6 +1,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import favoritesService from "./services/favoritesService";
 
 export default function EpisodePlayer() {
   const { slug, ep = "1" } = useParams();
@@ -31,6 +32,8 @@ export default function EpisodePlayer() {
   const [duration, setDuration] = useState(0);
   const [quality, setQuality] = useState(episode.qualities[0]);
   const [theater, setTheater] = useState(false);
+  const [isEpisodeFavorite, setIsEpisodeFavorite] = useState(false);
+  const [loadingFavorite, setLoadingFavorite] = useState(false);
 
   useEffect(() => {
     const defaultQuality = episode?.qualities?.[0] ?? null;
@@ -46,6 +49,43 @@ export default function EpisodePlayer() {
     v.play().then(() => setPlaying(true)).catch(() => {});
     window.scrollTo({ top: 0, behavior: "auto" });
   }, [slug, ep]);
+
+  // Charger le statut de favori de l'épisode
+  useEffect(() => {
+    const loadEpisodeFavoriteStatus = async () => {
+      try {
+        const status = await favoritesService.checkEpisodeFavoriteStatus(episode.id);
+        setIsEpisodeFavorite(status.isFavorite);
+      } catch (error) {
+        console.error('Error loading episode favorite status:', error);
+      }
+    };
+    loadEpisodeFavoriteStatus();
+  }, [episode.id]);
+
+  // Fonction pour toggler le favori de l'épisode
+  const handleToggleEpisodeFavorite = async () => {
+    setLoadingFavorite(true);
+    try {
+      const episodeData = {
+        episodeId: episode.id,
+        animeId: 1, // ID de l'anime (à adapter)
+        animeTitle: show.title,
+        episodeNumber: epNum,
+        episodeTitle: episode.title,
+        img: episode.img
+      };
+      
+      const result = await favoritesService.toggleEpisodeFavorite(episodeData);
+      if (result.success) {
+        setIsEpisodeFavorite(!isEpisodeFavorite);
+      }
+    } catch (error) {
+      console.error('Error toggling episode favorite:', error);
+    } finally {
+      setLoadingFavorite(false);
+    }
+  };
 
   useEffect(() => {
     const v = videoRef.current;
@@ -188,6 +228,15 @@ export default function EpisodePlayer() {
 
                 <button className="player-btn" onClick={toggleMute}>
                   {muted || volume === 0 ? "🔇" : "🔊"}
+                </button>
+
+                <button 
+                  className={`player-btn ${isEpisodeFavorite ? 'text-red-500' : 'text-white'}`}
+                  onClick={handleToggleEpisodeFavorite}
+                  disabled={loadingFavorite}
+                  title={isEpisodeFavorite ? "Retirer des favoris" : "Ajouter aux favoris"}
+                >
+                  {loadingFavorite ? "⏳" : (isEpisodeFavorite ? "❤️" : "🤍")}
                 </button>
 
                 <input
